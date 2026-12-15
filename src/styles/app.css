@@ -162,9 +162,12 @@
   animation: lightPulse 14s ease-in-out infinite alternate;
 }
 
-.bg-geo-lines {
-  will-change: transform, opacity;
-  animation: geoLinesDrift 26s ease-in-out infinite alternate;
+.bg-vignette {
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 40%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
 }
 
 @keyframes amberDriftA {
@@ -206,21 +209,6 @@
   }
 }
 
-@keyframes geoLinesDrift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translate3d(-1.2%, 1%, 0) scale(1.015);
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(1%, -0.8%, 0) scale(1.005);
-    opacity: 0.6;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -242,8 +230,7 @@
 
   .bg-amber-glow-a,
   .bg-amber-glow-b,
-  .bg-light-sweep,
-  .bg-geo-lines {
+  .bg-light-sweep {
     animation: none;
     will-change: auto;
   }
