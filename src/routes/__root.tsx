@@ -6,7 +6,7 @@ import {
 } from '@tanstack/react-router'
 import Lenis from 'lenis'
 import { useEffect, type ReactNode } from 'react'
-import { InteractiveBackground } from '../components/InteractiveBackground'
+import { IndustrialBackground } from '../components/IndustrialBackground'
 import { SessionIntro } from '../components/SessionIntro'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
@@ -66,7 +66,7 @@ function RootComponent() {
 
   return (
     <RootDocument>
-      <InteractiveBackground />
+      <IndustrialBackground />
       <SessionIntro />
       <div className="relative z-10 flex min-h-screen flex-col">
         <SiteHeader />

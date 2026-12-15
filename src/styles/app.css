@@ -111,6 +111,116 @@
   border-color: rgba(245, 166, 35, 0.35);
 }
 
+.bg-brushed-metal {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.008) 0px,
+      rgba(255, 255, 255, 0.008) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.85;
+}
+
+.bg-amber-glow-a {
+  background: radial-gradient(
+    circle,
+    rgba(245, 166, 35, 0.09) 0%,
+    rgba(217, 130, 24, 0.03) 42%,
+    transparent 70%
+  );
+  will-change: transform, opacity;
+  animation: amberDriftA 22s ease-in-out infinite alternate;
+}
+
+.bg-amber-glow-b {
+  background: radial-gradient(
+    circle,
+    rgba(217, 130, 24, 0.075) 0%,
+    rgba(245, 166, 35, 0.025) 45%,
+    transparent 72%
+  );
+  will-change: transform, opacity;
+  animation: amberDriftB 28s ease-in-out infinite alternate;
+}
+
+.bg-light-sweep {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 25%,
+    rgba(245, 166, 35, 0.045) 0%,
+    transparent 65%
+  );
+  will-change: opacity;
+  animation: lightPulse 14s ease-in-out infinite alternate;
+}
+
+.bg-geo-lines {
+  will-change: transform, opacity;
+  animation: geoLinesDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes amberDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(2%, 8%, 0) scale(0.97);
+    opacity: 0.8;
+  }
+}
+
+@keyframes amberDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.05);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-3%, -7%, 0) scale(0.98);
+    opacity: 0.75;
+  }
+}
+
+@keyframes lightPulse {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes geoLinesDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(-1.2%, 1%, 0) scale(1.015);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(1%, -0.8%, 0) scale(1.005);
+    opacity: 0.6;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -128,5 +238,13 @@
   .btn-outline:active,
   .card-surface:hover {
     transform: none;
+  }
+
+  .bg-amber-glow-a,
+  .bg-amber-glow-b,
+  .bg-light-sweep,
+  .bg-geo-lines {
+    animation: none;
+    will-change: auto;
   }
 }
