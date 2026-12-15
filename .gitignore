@@ -6,6 +6,7 @@ dist/
 .output/
 .tanstack/
 .wrangler/
+.cloudflare/
 .nitro/
 .vinxi/
 
@@ -22,3 +23,4 @@ coverage/
 *.local
 .DS_Store
 Thumbs.db
+GEMINI.md
