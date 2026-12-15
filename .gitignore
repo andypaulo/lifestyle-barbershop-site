@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build & Framework outputs
+dist/
+.output/
+.tanstack/
+.wrangler/
+.nitro/
+.vinxi/
+
+# Test coverage
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+*.log
+*.local
+.DS_Store
+Thumbs.db
