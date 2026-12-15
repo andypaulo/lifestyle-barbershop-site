@@ -44,6 +44,9 @@ npm run dev
 | `npm run test` | Executa a suíte de testes com Vitest |
 | `npm run deploy` | Gera o build e publica no Cloudflare Workers via Wrangler |
 
+## Deploy (Cloudflare Pages)
+Link: https://lifestyle-barbershop-site.anderfilhopaulo.workers.dev/
+
 ## Estrutura do projeto
 
 ```text
