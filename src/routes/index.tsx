@@ -2,11 +2,9 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import {
   ArrowRight,
   Clock,
-  Eye,
-  Heart,
+  Instagram,
   MapPin,
   MessageCircle,
-  Target,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Reveal } from '../components/Reveal'
@@ -16,7 +14,6 @@ import {
   BARBERSHOP,
   CORTES_E_BARBA,
   OPENING_HOURS,
-  VALUES_LIST,
 } from '../data/barbershop'
 
 export const Route = createFileRoute('/')({
@@ -162,65 +159,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <Reveal className="text-center">
-          <SectionEyebrow label="Quem somos" />
-          <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight uppercase text-ink sm:text-5xl">
-            Nossos <span className="text-amber">Princípios</span>
-          </h2>
-        </Reveal>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Reveal delay={0.04}>
-            <article className="card-surface h-full p-7">
-              <Target className="h-6 w-6 text-amber" aria-hidden="true" />
-              <h3 className="mt-5 font-display text-xl font-bold uppercase text-amber">
-                Missão
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                Entregar um atendimento personalizado que combine técnica, estilo
-                e bem-estar, com cortes e cuidados masculinos de alta qualidade
-                em um ambiente moderno e acolhedor. Cada cliente sai renovado —
-                por dentro e por fora.
-              </p>
-            </article>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <article className="card-surface h-full p-7">
-              <Eye className="h-6 w-6 text-amber" aria-hidden="true" />
-              <h3 className="mt-5 font-display text-xl font-bold uppercase text-amber">
-                Visão
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                Ser a barbearia preferida da região, reconhecida pela excelência
-                nos serviços, pela constante evolução profissional e por uma
-                experiência completa, onde tradição e inovação caminham juntas.
-              </p>
-            </article>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <article className="card-surface h-full p-7">
-              <Heart className="h-6 w-6 text-amber" aria-hidden="true" />
-              <h3 className="mt-5 font-display text-xl font-bold uppercase text-amber">
-                Valores
-              </h3>
-              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
-                {VALUES_LIST.map((value) => (
-                  <li key={value.title}>
-                    <strong className="font-semibold text-ink">
-                      {value.title}
-                    </strong>{' '}
-                    {value.description}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <Reveal>
           <SectionEyebrow label="Barbeiros" />
@@ -238,12 +176,23 @@ function HomePage() {
               <article className="card-surface flex h-full flex-col justify-between p-7">
                 <div>
                   <div className="flex items-center gap-4">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber/60 font-display text-xl font-bold text-amber"
-                    >
-                      {barber.initial}
-                    </span>
+                    {barber.photo ? (
+                      <img
+                        src={barber.photo}
+                        alt={`${barber.name}, barbeiro da Life Style`}
+                        width={64}
+                        height={64}
+                        loading="lazy"
+                        className="h-16 w-16 shrink-0 rounded-full border border-amber/60 object-cover"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-amber/60 font-display text-2xl font-bold text-amber"
+                      >
+                        {barber.initial}
+                      </span>
+                    )}
                     <div>
                       <h3 className="font-display text-2xl font-bold uppercase text-ink">
                         {barber.name}
@@ -273,6 +222,32 @@ function HomePage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-amber/40 bg-surface p-7 sm:flex-row sm:items-center sm:p-10">
+            <div>
+              <SectionEyebrow label="Nossos trabalhos" />
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-ink sm:text-4xl">
+                Veja os cortes no <span className="text-amber">Instagram</span>
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                Degradês, clássicos e química: acompanhe o dia a dia da
+                barbearia e escolha a sua referência.
+              </p>
+            </div>
+            <a
+              href={BARBERSHOP.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary shrink-0 px-6 py-3 text-sm"
+            >
+              <Instagram className="h-4 w-4" aria-hidden="true" />
+              <span>{BARBERSHOP.instagramHandle}</span>
+            </a>
+          </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
