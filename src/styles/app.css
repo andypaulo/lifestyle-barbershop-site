@@ -1,1 +1,250 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #111111;
+  --color-surface: #171717;
+  --color-surface-elevated: #1d1d1d;
+  --color-border: #262626;
+  --color-ink: #f5f4f0;
+  --color-muted: #9e9e9e;
+  --color-amber: #f5a623;
+  --color-amber-hover: #ffb83d;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.barber-stripe {
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--color-amber) 0px,
+    var(--color-amber) 10px,
+    #111111 10px,
+    #111111 22px
+  );
+  opacity: 0.9;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-amber);
+  color: #111111;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-amber-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+  transform: translateY(-1px);
+}
+
+.btn-outline:active {
+  transform: translateY(1px);
+}
+
+.card-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.card-surface:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 166, 35, 0.35);
+}
+
+.bg-brushed-metal {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.008) 0px,
+      rgba(255, 255, 255, 0.008) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.85;
+}
+
+.bg-amber-glow-a {
+  background: radial-gradient(
+    circle,
+    rgba(245, 166, 35, 0.09) 0%,
+    rgba(217, 130, 24, 0.03) 42%,
+    transparent 70%
+  );
+  will-change: transform, opacity;
+  animation: amberDriftA 22s ease-in-out infinite alternate;
+}
+
+.bg-amber-glow-b {
+  background: radial-gradient(
+    circle,
+    rgba(217, 130, 24, 0.075) 0%,
+    rgba(245, 166, 35, 0.025) 45%,
+    transparent 72%
+  );
+  will-change: transform, opacity;
+  animation: amberDriftB 28s ease-in-out infinite alternate;
+}
+
+.bg-light-sweep {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 25%,
+    rgba(245, 166, 35, 0.045) 0%,
+    transparent 65%
+  );
+  will-change: opacity;
+  animation: lightPulse 14s ease-in-out infinite alternate;
+}
+
+.bg-geo-lines {
+  will-change: transform, opacity;
+  animation: geoLinesDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes amberDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(2%, 8%, 0) scale(0.97);
+    opacity: 0.8;
+  }
+}
+
+@keyframes amberDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.05);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-3%, -7%, 0) scale(0.98);
+    opacity: 0.75;
+  }
+}
+
+@keyframes lightPulse {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes geoLinesDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(-1.2%, 1%, 0) scale(1.015);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(1%, -0.8%, 0) scale(1.005);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-primary,
+  .btn-outline,
+  .card-surface {
+    transition: none;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-outline:hover,
+  .btn-outline:active,
+  .card-surface:hover {
+    transform: none;
+  }
+
+  .bg-amber-glow-a,
+  .bg-amber-glow-b,
+  .bg-light-sweep,
+  .bg-geo-lines {
+    animation: none;
+    will-change: auto;
+  }
+}
