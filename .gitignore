@@ -6,6 +6,7 @@ dist/
 .output/
 .tanstack/
 .wrangler/
+.cloudflare/
 .nitro/
 .vinxi/
 
