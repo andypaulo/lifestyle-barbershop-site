@@ -13,6 +13,16 @@ export default defineConfig({
             viteEnvironment: {
               name: 'ssr',
             },
+            config: (loaded) => ({
+              ...loaded,
+              worker: {
+                ...loaded.worker,
+                name: 'lifestyle-barbershop-site',
+                entrypoint: '@tanstack/react-start/server-entry',
+                compatibilityDate: '2026-02-24',
+                compatibilityFlags: ['nodejs_compat'],
+              },
+            }),
           }),
         ]),
     tanstackStart(),
