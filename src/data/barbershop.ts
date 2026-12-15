@@ -10,6 +10,7 @@ export interface Barber {
   specialty: string
   shortSpecialty: string
   bio: string
+  photo?: string
   phoneDisplay: string
   whatsappUrl: string
 }
@@ -87,22 +88,3 @@ export const BARBERS: Barber[] = [
     whatsappUrl: `https://wa.me/5511977765987?text=${WHATSAPP_MESSAGE}`,
   },
 ]
-
-export const VALUES_LIST = [
-  {
-    title: 'Respeito ao cliente.',
-    description: 'Cada pessoa é tratada com atenção, cuidado e profissionalismo.',
-  },
-  {
-    title: 'Qualidade em primeiro lugar.',
-    description: 'Dedicação para garantir resultados impecáveis.',
-  },
-  {
-    title: 'Evolução contínua.',
-    description: 'Novas técnicas, tendências e aprimoramento constante.',
-  },
-  {
-    title: 'Ambiente acolhedor.',
-    description: 'Um espaço confortável, seguro e descontraído para todos.',
-  },
-] as const

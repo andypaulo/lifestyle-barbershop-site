@@ -14,51 +14,8 @@ export function IndustrialBackground() {
       {/* Variação discreta de iluminação cinematográfica */}
       <div className="bg-light-sweep absolute inset-0" />
 
-      {/* Linhas geométricas finas em dourado */}
-      <svg
-        className="bg-geo-lines absolute inset-0 h-full w-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-      >
-        <line
-          x1="120"
-          y1="0"
-          x2="420"
-          y2="900"
-          stroke="url(#gold-line-grad)"
-          strokeWidth="0.75"
-        />
-        <line
-          x1="1080"
-          y1="0"
-          x2="820"
-          y2="900"
-          stroke="url(#gold-line-grad)"
-          strokeWidth="0.75"
-        />
-        <line
-          x1="0"
-          y1="560"
-          x2="1440"
-          y2="340"
-          stroke="url(#gold-line-grad)"
-          strokeWidth="0.6"
-        />
-        <defs>
-          <linearGradient
-            id="gold-line-grad"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="100%"
-          >
-            <stop offset="0%" stopColor="#f5a623" stopOpacity="0" />
-            <stop offset="50%" stopColor="#f5a623" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#f5a623" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-      </svg>
+      {/* Vinheta para dar profundidade e focar o conteúdo */}
+      <div className="bg-vignette absolute inset-0" />
     </div>
   )
 }
